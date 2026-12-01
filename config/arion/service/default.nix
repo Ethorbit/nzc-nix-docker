@@ -102,4 +102,12 @@ in
             cpus = toString limit.cpu.quota;
         })  else {}
     );
+
+    nzc.arion.defaults.mkService = svc:
+        let d = config.nzc.arion.defaults.service; in
+        d // svc // {
+            volumes = (d.volumes or []) ++ (svc.volumes or []);
+            extra_hosts = (d.extra_hosts or []) ++ (svc.extra_hosts or []);
+            labels = (d.labels or {}) // (svc.labels or {});
+        };
 }
