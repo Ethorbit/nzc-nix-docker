@@ -90,7 +90,7 @@ in
                 ];
             };
 
-            backups.service = defaults.service // {
+            backups.service = defaults.mkService {
                 build.context = "${dockerfile}";
                 volumes = [
                     "${volumes."backups".volume}:/backup"

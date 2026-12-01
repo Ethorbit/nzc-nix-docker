@@ -36,7 +36,7 @@ in
         # };
 
         project = defaults.project;
-        services.hello.service = defaults.service // {
+        services.hello.service = defaults.mkService {
             build.context = "${dockerfile}";
         };
     };

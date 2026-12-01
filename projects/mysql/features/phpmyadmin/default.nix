@@ -181,7 +181,7 @@ in
                 ];
             };
 
-            phpmyadmin.service = defaults.service // {
+            phpmyadmin.service = defaults.mkService {
                 build.context = "${dockerfile}";
                 volumes = [
                     "phpmyadmin:/panel"

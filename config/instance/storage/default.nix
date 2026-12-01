@@ -84,7 +84,7 @@ in
 
                             volumes = mkOption {
                                 description = ''The timezone-related paths that will be passed to containers'';
-                                type = types.listOf (imported.types.lxcfs-volume);
+                                type = types.listOf (imported.types.volume);
                                 default = [
                                     {
                                         host = "/etc/localtime";

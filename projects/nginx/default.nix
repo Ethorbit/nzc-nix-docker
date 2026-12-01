@@ -179,7 +179,7 @@ in
         );
 
         services = {
-            nginx.service = defaults.service // {
+            nginx.service = defaults.mkService {
                 build.context = "${dockerfiles.nginx}";
                 volumes = [
                     "${instance.nginx.config.file}:/etc/nginx/nginx.conf:ro"
@@ -207,7 +207,7 @@ in
                 depends_on = [ "php" ];
             };
         } // (lib.optionalAttrs features.php.enabled {
-            php.service = defaults.service // {
+            php.service = defaults.mkService {
                 build.context = "${dockerfiles.php-fpm}";              
                 volumes = [
                     "php_fpm_run:/var/run/php-fpm"

@@ -91,7 +91,7 @@ in
                 ];
             };
 
-            stickymessages.service = defaults.service // {
+            stickymessages.service = defaults.mkService {
                 build.context = "${dockerfile}";
                 volumes = [
                     "${volumes."bot".volume}:/botdb"

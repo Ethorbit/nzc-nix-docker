@@ -126,7 +126,7 @@ in
         };
 
         services = with lib; {
-            mysql.service = defaults.service // {
+            mysql.service = defaults.mkService {
                 build.context = "${dockerfile}";
                 volumes = [
                     "mysql:/var/lib/mysql"

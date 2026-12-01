@@ -68,7 +68,7 @@ in
 
         project = defaults.project;
         docker-compose = defaults.docker-compose;
-        services.mkcert.service = defaults.service // {
+        services.mkcert.service = defaults.mkService {
             build.context = "${dockerfile}";
             volumes = [
                 "${volumes.certificates.volume}:/mnt"

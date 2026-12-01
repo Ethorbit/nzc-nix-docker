@@ -92,7 +92,7 @@ in
 
         project = defaults.project;
         docker-compose = defaults.docker-compose;
-        services.sftp.service = defaults.service // {
+        services.sftp.service = defaults.mkService {
             build.context = "${dockerfile}";
             volumes = lib.optional (!exists."sftp.public.key" && !exists."ssh.public.key")
                 "${instance.secrets.password}:/run/secrets/password"

@@ -60,7 +60,7 @@ in
         project = defaults.project;
         docker-compose = defaults.docker-compose;
         services = {
-            server-status.service = defaults.service // {
+            server-status.service = defaults.mkService {
                 build.context = "${dockerfile}";
                 volumes = [
                     "${volumes."bot.config".volume}:/server-status/config.json:ro"

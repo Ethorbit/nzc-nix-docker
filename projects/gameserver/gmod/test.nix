@@ -35,6 +35,8 @@
                 client.number = 27015;
             };
 
+            storage.timezone.enable = true;
+
             storage.volumes = {
                 gmod = {
                     volume = "gmod";

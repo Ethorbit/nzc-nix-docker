@@ -24,5 +24,5 @@ let
     imported.options = import ./options.nix { inherit lib; };
 in
     lib.types.submodule {
-        options = imported.options;
+        options = imported.options.options;
     }

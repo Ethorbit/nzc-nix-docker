@@ -96,7 +96,7 @@ in
             ];
         };
 
-        gmod.service = defaults.service // {
+        gmod.service = defaults.mkService {
             tty = true;
             stdin_open = true;
             build.context = "${dockerfiles.gmod}";
