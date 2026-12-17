@@ -20,7 +20,7 @@
 #
 
 {
-    IMAGE_TAG ? "8.5.13-fpm-alpine3.24",
+    IMAGE_TAG ? "8.5.14-fpm-alpine3.25",
     PUID,
     PGID,
     phpSettings,
